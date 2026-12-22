@@ -27,9 +27,68 @@ Step 9:Design the HTML page with separate forms/buttons for Add, View, Update, a
 Step 10:Run the Django development server and perform all CRUD operations through the web browser.
 
 PROGRAM
+```
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student CRUD</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        table { border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #999; padding: 8px; }
+        form { display: inline; }
+        input { padding: 5px; }
+        button { padding: 5px 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Student Management</h1>
+
+    <!-- ADD -->
+    <h2>Add Student</h2>
+    <form method="post" action="{% url 'add' %}">
+        {% csrf_token %}
+        <input type="text" name="name" placeholder="Name" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <button type="submit">Add</button>
+    </form>
+
+    <!-- VIEW + UPDATE + DELETE -->
+    <h2>All Students</h2>
+    <table>
+        <tr>
+            <th>ID</th><th>Name</th><th>Email</th><th>Update</th><th>Delete</th>
+        </tr>
+        {% for s in students %}
+        <tr>
+            <td>{{ s.id }}</td>
+            <td colspan="3">
+                <form method="post" action="{% url 'update' s.id %}">
+                    {% csrf_token %}
+                    <input type="text" name="name" value="{{ s.name }}" required>
+                    <input type="email" name="email" value="{{ s.email }}" required>
+                    <button type="submit">Update</button>
+                </form>
+            </td>
+            <td>
+                <form method="post" action="{% url 'delete' s.id %}">
+                    {% csrf_token %}
+                    <button type="submit" onclick="return confirm('Delete this student?')">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">No students yet.</td></tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
+
+```
+
 
 OUTPUT
-
+<img width="1928" height="815" alt="image" src="https://github.com/user-attachments/assets/85093d24-3325-469e-bc16-df8ef89e39c3" />
 RESULT
 
 A Django-based CRUD web application was successfully developed to perform Create, Read, Update, and Delete operations on student records using SQLite as the backend database.
